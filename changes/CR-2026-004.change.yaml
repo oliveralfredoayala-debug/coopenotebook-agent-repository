@@ -1,0 +1,178 @@
+id: CR-2026-004
+title: Simplificar y hacer obligatorio el flujo de construcción de cápsulas
+status: approved
+requested_by: owner
+coordinator: openai
+reviewer: none
+operator: antigravity
+base_branch: main
+branch: change/CR-2026-004
+scope:
+  packages:
+    - agents
+    - kb-workflow
+    - content-quality
+    - presentation-ui
+  files:
+    - agents/**
+    - governance/**
+    - docs/**
+    - changes/**
+instructions: |
+  OBJECTIVE
+  Replace all overcomplicated capsule-building workflows with one mandatory, narrow sequence.
+  Forget and remove any active instructions that conflict with this sequence.
+
+  MANDATORY ORDER OF OPERATIONS
+
+  PHASE 1 — CONTENT INTAKE AND STRUCTURE
+  1. Receive the source content exactly as provided.
+  2. Audit what was received before designing anything.
+  3. Organize the theory into the correct tabs first.
+  4. Do not begin visual design until tab structure is approved internally.
+  5. Tabs must follow the real conceptual structure of the content, not arbitrary equal lengths.
+  6. Prevent duplicated theory across tabs.
+  7. Ensure each tab has one clear pedagogical purpose.
+
+  PHASE 2 — CONTENT VERIFICATION
+  1. Verify verbatim legal quotations, especially articles.
+  2. Legal text must match the authoritative source exactly when presented as verbatim.
+  3. Do not paraphrase text labeled as an article, quotation, literal excerpt, or legal provision.
+  4. Check article numbers, subsection numbering, order, omissions, punctuation, and references.
+  5. If the source cannot be verified, block the legal section and mark it pending review.
+  6. Review all spelling, grammar, accents, capitalization, punctuation, and wording.
+  7. Remove broken, strange, substituted, corrupted, decorative, or inconsistent icons.
+  8. Use icons only when they add clear meaning and are visually consistent.
+  9. Confirm numbering is correct before layout work begins.
+
+  QUALITY GATE
+  Do not continue to layout until:
+  - tabs are correctly organized;
+  - theory is complete enough for the intended capsule;
+  - verbatim articles are verified;
+  - spelling and grammar are clean;
+  - icons are valid and intentional;
+  - numbering is correct.
+
+  PHASE 3 — LAYOUT AND VISUAL SYSTEM
+
+  DIMENSIONS
+  - The capsule must occupy approximately three quarters of the available site width.
+  - Reserve approximately one quarter of the horizontal space for adjacent artifacts or tools.
+  - The main capsule area must not behave as a full-width page by default.
+  - Desktop layout must support side-by-side use with an artifact panel.
+  - Mobile may stack vertically.
+  - Do not reduce content to tiny type merely to force everything into one viewport.
+
+  TYPOGRAPHY
+  - Remove unusual, overly decorative, childish, or visually awkward fonts.
+  - Use a standard, highly readable website font stack.
+  - Preferred default: Inter.
+  - Acceptable fallback stack:
+      Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+  - Use consistent hierarchy for title, tab title, body, legal quotation, and navigation.
+  - Presentation mode must remain readable on a projector.
+
+  TABS
+  - All tabs must work reliably.
+  - Active state must be obvious.
+  - Keyboard and pointer interaction must not break tab selection.
+  - Tabs must not mix content from different conceptual sections.
+  - Green and amber must be intentionally balanced:
+      green = primary structure, identity, navigation, active framing
+      amber = emphasis, attention, highlights, interactive cues
+  - Purple remains reserved for legal or normative content.
+  - Do not turn the interface into a rainbow.
+  - Do not use amber for legal text.
+
+  NUMBERING
+  - Guarantee sequential numbering.
+  - No duplicated, skipped, reset, mismatched, or manually inconsistent numbers.
+  - Visible numbering, navigation numbering, tab numbering, and internal data IDs must agree.
+  - If tabs are reordered, numbering must update automatically or be corrected in the same change.
+
+  MENU — EXACT REQUIRED ELEMENTS
+  The capsule menu must contain only the following required identity/navigation elements unless Oliver later adds another:
+
+  1. Jester asset
+     - Use the exact Jester character identity represented by the owner-provided reference image.
+     - The reference depicts the green-and-cream leaf Jester holding a checklist and writing in a notebook.
+     - Use the highest-quality existing transparent asset available in the repository.
+     - Do not redraw, substitute, recolor, simplify, crop poorly, or replace it with another Jester pose.
+     - Do not add a generated background behind it.
+
+  2. CoopeNotebook
+     - Display the name exactly as: CoopeNotebook
+     - Do not use CoopNotebook, Cooperativa Notebook, Coope Notebook, or other variants.
+     - Keep it visually clean and appropriate for the available menu space.
+
+  3. Volver
+     - Include a functional control labeled exactly: Volver
+     - It must navigate to the correct parent context.
+     - No demo alerts, placeholder links, or fake buttons.
+
+  REMOVE DISTRACTIONS
+  - Remove active requirements unrelated to this focused capsule workflow.
+  - Do not add extra menu actions, badges, decorative labels, status chips, or controls without owner approval.
+  - Do not add Home, Edit, Share, Download, Settings, Present, Sandbox, or other controls automatically.
+  - A separate feature request is required before adding anything beyond Jester, CoopeNotebook, and Volver.
+
+  AGENT RESPONSIBILITY
+  Consolidate this workflow into the minimum number of agents:
+  - one capsule content-and-structure owner;
+  - Legal Rigor Reviewer only when legal content exists;
+  - one final quality/release reviewer.
+  Do not preserve multiple idle agents for each small step.
+
+  PREFLIGHT CHECK
+  Before accepting a capsule task, the responsible agent must read and confirm this order:
+    1. tabs
+    2. legal verbatim
+    3. spelling and icons
+    4. theory quality gate
+    5. three-quarter layout
+    6. standard font
+    7. functional green/amber tabs
+    8. numbering
+    9. exact menu
+
+  VALIDATION CHECKLIST
+  - theory mapped into correct tabs before styling
+  - verified legal verbatim where applicable
+  - no spelling or grammar errors
+  - no strange or broken icons
+  - correct three-quarter desktop content width
+  - standard readable font
+  - working tabs
+  - controlled green and amber use
+  - purple legal blocks only
+  - correct numbering everywhere
+  - exact Jester asset identity
+  - exact CoopeNotebook spelling
+  - functional Volver control
+  - no extra menu elements
+  - no demo alerts
+
+  RESTRICTIONS
+  - Do not modify or publish content under this change request.
+  - Do not deploy.
+  - Do not invent additional requirements.
+  - Do not preserve contradictory capsule standards as active rules.
+  - Git history is sufficient for removed obsolete instructions.
+
+  OUTPUT
+  Produce a report listing:
+  - active capsule agents retained;
+  - capsule agents removed or merged;
+  - conflicting rules deleted;
+  - final canonical workflow path;
+  - files updated.
+validation:
+  - python scripts/validate_repository.py
+  - verify only one active canonical capsule workflow remains
+  - verify menu contract contains only Jester, CoopeNotebook, and Volver
+  - verify no rule forces full-width capsule layout
+  - verify no active rule assigns amber to legal content
+commit_message: "chore(kb): enforce focused capsule workflow and menu contract"
+push: true
+merge: false
